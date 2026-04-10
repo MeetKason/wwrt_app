@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">tauri_wwrt_app</string>
+    <string name="main_activity_title">tauri_wwrt_app</string>
+</resources>

@@ -1,0 +1,875 @@
+/* @font-face lives in App.css (global), names match shanxi-qixiang-web page */
+@ui-font: "JiangChengXieHei";
+@title-font: "Source-KeynoteartHanss";
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0 15px;
+  background: #0b141f;
+
+  .header {
+    width: 100%;
+    height: 85px;
+    background: url("../../assets/images/header_bg.webp") no-repeat center;
+    background-color: #0d2844;
+    position: relative;
+    flex: none;
+
+    .cn {
+      font-family: "BiaoTi";
+      font-weight: 400;
+      font-size: 55px;
+      letter-spacing: 5px;
+      text-shadow: inset 0px 0px 1px #6f8af5, 0px 3px 12px #1343c1;
+      text-align: center;
+      margin-top: 5px;
+      -webkit-text-stroke: 0px #f5faff;
+    }
+    .en {
+      font-weight: 400;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 42px;
+      height: 50px;
+      position: absolute;
+      left: 0px;
+      top: 8px;
+
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .clock {
+      position: absolute;
+      top: 93px;
+      right: 0px;
+      font-size: 14px;
+      font-family: @ui-font;
+
+      span {
+        margin-left: 10px;
+      }
+    }
+  }
+
+  .alert {
+    flex: none;
+    width: 100%;
+    height: 50px;
+    border-radius: 12px 12px 12px 12px;
+    border: 1px solid;
+    overflow: hidden;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+
+    .alertVisual {
+      display: flex;
+      align-items: center;
+
+      .icon {
+        flex: none;
+        margin-right: 10px;
+        position: relative;
+        z-index: 1;
+
+        img {
+          width: 48px;
+          height: 48px;
+        }
+      }
+
+      .label {
+        width: 100%;
+        flex: auto;
+        overflow: hidden;
+
+        .scroll {
+          width: 100%;
+          animation: marquee 10s linear infinite;
+          font-family: @title-font;
+          font-weight: 400;
+          font-size: 20px;
+          letter-spacing: 4px;
+          text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+            2px 4px 0px rgba(15, 21, 30, 0.15);
+          white-space: nowrap;
+        }
+
+        @keyframes marquee {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-100%);
+          }
+        }
+      }
+    }
+  }
+
+  .scene {
+    flex: auto;
+    height: auto;
+    margin-bottom: 10px;
+    // overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      flex: none;
+      height: 32px;
+      background: url("../../assets/images/title_bg.webp") no-repeat center;
+      background-size: 100% 100%;
+      margin-bottom: 10px;
+      padding-left: 30px;
+      font-family: @title-font;
+      line-height: 32px;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+        2px 4px 0px rgba(15, 21, 30, 0.15);
+      text-align: left;
+      font-style: normal;
+      text-transform: none;
+    }
+
+    .weatherCard {
+      flex: auto;
+      position: relative;
+      height: 450px;
+      color: #f5faff;
+      .weatherCardContent {
+        //width: 100%;
+        height: 146px;
+        .left {
+          width: 100%;
+          height: 166px;
+          .weatherCardItemTitle {
+            font-family: @title-font;
+            font-weight: 400;
+            font-size: 17px;
+            letter-spacing: 2px;
+          }
+          .total {
+            font-family: @title-font;
+            font-weight: 400;
+            font-size: 28px;
+            line-height: 30px;
+            letter-spacing: 4px;
+          }
+        }
+        .right {
+          width: 100%;
+          height: 166px;
+          .time {
+            font-family: @ui-font;
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 30px;
+            margin-top: 10px;
+          }
+          .text {
+            //font-family: Source-KeynoteartHanss;
+            font-weight: 700;
+            font-size: 38px;
+            line-height: 30px;
+            margin-top: 15px;
+          }
+
+          .text2{
+            font-weight: 500;
+            font-size: 25px;
+            line-height: 30px;
+            margin-top: 5px;
+          }
+
+          
+        }
+        .icon {
+          margin-top: 15px;
+          margin-right: 10px;
+          float: right;
+          right: 20px;
+          position: absolute;
+          img{
+            width: 120px;
+            height: 103px;
+          }
+        }
+      }
+
+      .description {
+        width: calc(100% - 10px);
+        margin-top: 10px;
+        height: 280px;
+        //font-family: Source-KeynoteartHanss;
+        font-weight: 500;
+        font-size: 30px;
+        line-height: 35px;
+        letter-spacing: 3px;
+        text-align: justified;
+        font-style: normal;
+        text-transform: none;
+        padding: 10px 0 10px 10px;
+        overflow: hidden; // 保证子元素超出裁切      
+      }
+      .scrollText {
+        height: 100%; /* ⬅️ 或者写成具体值 */
+        overflow-y: auto;
+        white-space: pre-line;
+        will-change: transform; /* 提示浏览器优化 */
+        contain: strict; /* 限制重排范围（现代浏览器支持） */
+        .note{
+          text-indent: 2em;
+        }
+        .noWarn{
+          margin-top: 20px;
+          justify-content: center;
+          align-items: center;
+          font-family: @title-font;
+          font-weight: 400;
+          font-size: 40px;
+          text-align: center;
+          line-height: 100px;
+          letter-spacing: 4px;
+        }
+      }
+      
+
+      @keyframes scroll-up {
+        0% {
+          transform: translateY(0%);
+        }
+        100% {
+          transform: translateY(-100%); /* 或根据内容实际高度调整 */
+        }
+      }
+      .blue {
+        background: linear-gradient(
+          360deg,
+          rgba(58, 106, 246, 0.4) 0%,
+          rgba(14, 23, 51, 0.4) 100%
+        );
+      }
+
+      .yellow {
+        background: linear-gradient(
+          360deg,
+          rgba(255, 253, 84, 0.4) 0%,
+          rgba(51, 50, 14, 0.4) 100%
+        );
+      }
+
+      .orange {
+        background: linear-gradient(
+          360deg,
+          rgba(242, 157, 56, 0.4) 0%,
+          rgba(51, 34, 14, 0.4) 100%
+        );
+      }
+
+      .red {
+        background: linear-gradient(
+          360deg,
+          rgba(201, 62, 52, 0.4) 0%,
+          rgba(53, 16, 14, 0.4) 100%
+        );
+      }
+    }
+
+    .noData{
+      width: 100%;
+      height: 450px;
+      justify-content: center;
+      align-items: center;
+      font-family: @title-font;
+      font-weight: 400;
+      font-size: 40px;
+      text-align: center;
+      line-height: 230px;
+      letter-spacing: 4px;
+    }
+  }
+
+  .forecast {
+    height: auto;
+    flex: auto;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      flex: none;
+      height: 36px;
+      background: url("../../assets/images/title_bg.webp") no-repeat center;
+      background-size: 100% 100%;
+      margin-bottom: 10px;
+      padding-left: 30px;
+      font-family: @title-font;
+      font-weight: 400;
+      line-height: 36px;
+      font-size: 20px;
+      letter-spacing: 4px;
+      text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+        2px 4px 0px rgba(15, 21, 30, 0.15);
+    }
+
+    .forecastCard {
+      background: linear-gradient(45deg, #349eff 0%, #1f5f99 100%);
+      flex: auto;
+      border-radius: 12px;
+      position: relative;
+
+      .cardWrapper {
+        width: 100%;
+        height: 100%;
+        height: 460px;
+      }
+
+      .decorate {
+        position: absolute;
+        width: 88px;
+        height: 104px;
+        left: 0;
+        bottom: -50px;
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+
+.chartContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.mapCluster {
+  flex: auto;
+  width: 100%;
+
+  .forecastTitle {
+    flex: none;
+    height: 36px;
+    background: url("../../assets/images/title_bg.webp") no-repeat center;
+    background-size: 100% 100%;
+    margin-bottom: 10px;
+    padding-left: 30px;
+    font-family: @title-font;
+    font-weight: 400;
+    line-height: 36px;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+      2px 4px 0px rgba(15, 21, 30, 0.15);
+    .title {
+      display: inline-block;
+      margin-right: 10px;
+
+      &.activated {
+        text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+          2px 4px 0px rgba(15, 21, 30, 0.15);
+        background: linear-gradient(45deg, #a8cef1 0%, #349eff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+
+  .forecastCard {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    color: #f5faff;
+    .cardWrapper {
+      width: 100%;
+      height: 520px;
+
+      .showimg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .echartLeft {
+    color: #f5faff;
+    font-family: @ui-font;
+    font-size: 14px;
+  }
+
+  .area {
+    height: 230px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .areaTitle {
+      color: #f5faff;
+      font-size: 16px;
+      font-family: @ui-font;
+      margin-top: 70px;
+    }
+    .areaValue {
+      color: #f5faff;
+      font-size: 40px;
+      font-family: @ui-font;
+    }
+  }
+  .elements {
+    width: 100%;
+    height: 60%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 20px;
+    .elementsRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      .element {
+        width: 100px;
+        height: 100px;
+        background: rgba(52, 158, 255, 0.24) !important;
+        border-radius: 12px 12px 12px 12px;
+        display: grid;
+        grid-template-rows: 1fr 1fr 1fr;
+        justify-items: center;
+        align-items: center;   /* 垂直居中 */
+        .elementIcon {
+          margin-top: 10px;
+        }
+        .elementTitle {
+          
+        }
+        .elementValue{
+          font-family: @title-font;
+          color: #f5faff;
+          font-size: 18px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  .cardWrapper {
+    height: 100%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    box-sizing: border-box;
+    //padding: 20px 20px 20px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+
+    .topic {
+      background: url("../../assets/images/site_icon.webp") top left no-repeat;
+      flex: auto;
+    }
+
+    .updateTime {
+      font-family: @ui-font;
+      font-size: 18px;
+      color: #f5faff;
+      margin-left: 100px;
+      margin-bottom: 10px;
+    }
+
+    .placeName {
+      position: relative;
+      display: inline-block;
+      font-family: @ui-font;
+      font-weight: normal;
+      font-size: 32px;
+      color: #f5faff;
+      margin-left: 100px;
+      cursor: pointer;
+      line-height: 1.2;
+
+      .label {
+        position: relative;
+        display: inline-block;
+
+        &::after {
+          content: " ";
+          position: absolute;
+          right: -30px;
+          top: 50%;
+          width: 0;
+          height: 0;
+          border-left: 8px solid transparent;
+          border-right: 8px solid transparent;
+          border-top: 8px solid white;
+          transform: translateY(-50%);
+          transition: transform 0.3s ease;
+        }
+
+        &.active::after {
+          transform: translateY(-50%) rotate(-180deg);
+        }
+      }
+
+      .nameEn {
+        display: inline-block;
+        font-size: 26px;
+      }
+
+      .labelnormal {
+        position: relative;
+        display: inline-block;
+      }
+    }
+
+    .sheet {
+      flex: auto;
+      display: flex;
+      align-items: center;
+      padding: 30px 0;
+
+      .icon {
+        flex: 1;
+        text-align: center;
+        font-family: @ui-font;
+        font-size: 100px;
+        color: #f5faff;
+      }
+
+      .temCombo {
+        flex: 1;
+        text-align: center;
+
+        .temItem {
+          margin-top: 10px;
+
+          img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            vertical-align: middle;
+          }
+
+          span {
+            font-family: @ui-font;
+            font-size: 32px;
+            color: #f5faff;
+            vertical-align: middle;
+          }
+        }
+      }
+    }
+
+    .wlist {
+      flex: auto;
+      display: flex;
+
+      .witem {
+        flex: 1;
+        display: flex;
+        // align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        .witemIcon {
+          width: 50px;
+          height: 50x;
+        }
+
+        .witemText {
+          .label {
+            font-family: @ui-font;
+            font-size: 14px;
+            color: #f5faff;
+          }
+
+          .value {
+            font-family: @ui-font;
+            font-size: 24px;
+            color: #f5faff;
+          }
+        }
+      }
+    }
+  }
+}
+
+.advertising {
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  .title {
+    flex: none;
+    height: 36px;
+    background: url("../../assets/images/title_bg.webp") no-repeat center;
+    background-size: 100% 100%;
+    margin-bottom: 10px;
+    padding-left: 30px;
+    font-family: @title-font;
+    font-weight: 400;
+    line-height: 36px;
+    font-size: 20px;
+    letter-spacing: 4px;
+    text-shadow: 0px 0px 20px rgba(121, 183, 219, 0.87),
+      2px 4px 0px rgba(15, 21, 30, 0.15);
+  }
+  .forecastCard {
+    width: 100%;
+    height: 500px;
+    .video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.footer {
+  flex: none;
+  width: 100%;
+  padding: 4px 0;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .text {
+    font-size: 12px;
+  }
+  .deviceId {
+    font-size: 8px;
+  }
+}
+
+.popoverLimited {
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .checkSelector {
+    flex: 1;
+    overflow: auto;
+  }
+
+  .bts {
+    flex: 0;
+    padding-top: 10px;
+    text-align: right;
+  }
+}
+
+.mapContainer {
+  width: 100%;
+  height: 100%;
+}
+
+:global {
+  .amap-maps {
+    .amap-marker-label {
+      border: 1px solid #53c4f7;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+    }
+
+    .content-window-card {
+      position: relative;
+      box-shadow: none;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      padding: 0;
+    }
+
+    .content-window-card p {
+      height: 2rem;
+    }
+
+    .custom-info {
+      border: solid 1px silver;
+    }
+
+    .info-top {
+      position: relative;
+      background: none repeat scroll 0 0 #f9f9f9;
+      border-bottom: 1px solid #ccc;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .info-top div {
+      display: inline-block;
+      color: #333333;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 31px;
+      padding: 0 10px;
+    }
+
+    .info-top img {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      transition-duration: 0.25s;
+    }
+
+    .info-top img:hover {
+      box-shadow: 0px 0px 5px #000;
+    }
+
+    .info-middle {
+      font-size: 12px;
+      padding: 10px 6px;
+      line-height: 20px;
+    }
+
+    .info-bottom {
+      height: 0px;
+      width: 100%;
+      clear: both;
+      text-align: center;
+    }
+
+    .info-bottom img {
+      position: relative;
+      z-index: 104;
+    }
+
+    .info-middle img {
+      float: left;
+      margin-right: 6px;
+    }
+  }
+  @keyframes scroll-up {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-100%);
+    }
+  }
+  
+}
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+
+/* 当设备高度小于等于600px时应用以下样式 */
+@media screen and (max-height: 1200px) {
+  /* 在横屏上的样式 */
+  .layout {
+    overflow: auto;
+  }
+}
+
+
+.updateTime{
+  text-align: right;
+}
+
+.typeTitle{
+  font-family: @title-font;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 4px;
+  background: url("../../assets/images/subtitle_bg.png") no-repeat;
+  padding-left: 30px;
+}
+
+.liveList{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  background: linear-gradient(0deg, rgba(52,158,255,0.3) 10%, rgba(0,20,39,0.09) 100%);
+  
+  .liveListTitle{
+  
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 4px;
+  }
+  .liveListValue{
+    font-family: @title-font;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 4px;
+  }
+}
+
+.defense {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.screen {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: @title-font;
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 4px;
+  color: #fff;
+}
+
+.screenModal{
+  background: url("../../assets/images/bg.webp") no-repeat center;
+  background-size: 100% 100%;
+  background-color: #4a1515;
+}
+
+/* WeatherForecast sun arc: top-level so layout works inside Ant Carousel (hidden slides are 0×0 until active) */
+.sunChartArea {
+  height: 230px;
+  min-height: 200px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.sunChartHost {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 200px;
+  height: 100%;
+}
+
+:global .ant-modal .ant-modal-content{
+  background: transparent;
+}
+
+:global .ant-modal-root .ant-modal-mask{
+  background-color: rgba(34, 6, 6, 0.8);
+}

@@ -1,0 +1,10 @@
+# Current Tauri 2 / idna / darling require rustc ≥ 1.88 (see `cargo build` errors if lower).
+# Install: rustup toolchain install stable && rustup default stable
+[toolchain]
+channel = "stable"
+targets = [
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "i686-linux-android",
+  "x86_64-linux-android",
+]

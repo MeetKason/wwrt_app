@@ -1,0 +1,5 @@
+{
+  "VITE_API_PATH": "http://81.68.143.12:12100",
+  "VITE_APP_ASSETS": "http://81.68.143.12:12100/fzcore/css",
+  "VITE_WS_HOST": "81.68.143.12"
+}
